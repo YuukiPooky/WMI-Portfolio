@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
-    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch=always"
+    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch=always",
+    "watch": "npx @tailwindcss/cli -i src/input.css -o dist/output.css --watch"
   },
   "repository": {
     "type": "git",

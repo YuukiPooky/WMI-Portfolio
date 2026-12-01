@@ -1,14 +1,21 @@
+/* =========================================================
+   1. POLICES
+   ========================================================= */
+
+/* Poppins Bold (titres) */
 @font-face {
   font-family: Poppins;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url("../Fonts/Poppins%20Bold/Poppins-Bold.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
+/* New Icon Script (écriture manuscrite) */
 @font-face {
   font-family: "New Icon Script";
   font-style: normal;
@@ -18,10 +25,24 @@
     format("opentype");
 }
 
+/* =========================================================
+   2. BASE : réinitialisation, défilement, corps de page
+   ========================================================= */
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -32,7 +53,12 @@ body {
   line-height: 1.6;
 }
 
+/* =========================================================
+   3. STYLES PAR DÉFAUT DES BALISES (titres, texte, listes…)
+   ========================================================= */
+
 @layer base {
+  /* Titres */
   body h1,
   body h2 {
     color: var(--couleur-texte-titres);
@@ -64,6 +90,7 @@ body {
     @apply font-titre text-slate-900;
   }
 
+  /* Texte, listes, figures, liens, images */
   p {
     margin: 0 0 1rem;
   }
@@ -90,6 +117,11 @@ body {
   }
 }
 
+/* =========================================================
+   4. STRUCTURE DE PAGE : zone du haut, navigation, bannière
+   ========================================================= */
+
+/* Zone du haut (fond dégradé + texture) */
 .portfolio-area {
   position: relative;
   isolation: isolate;
@@ -120,6 +152,7 @@ body {
   z-index: 1;
 }
 
+/* Barre de navigation */
 .top-bar {
   min-height: 3.625rem;
   justify-content: center;
@@ -134,154 +167,7 @@ body {
   flex: 0 0 100%;
 }
 
-.portfolio-banner {
-  position: relative;
-  height: 25rem;
-  --position-verticale-titre-banniere: 10.5rem;
-}
-
-.page-content-panel {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-  margin-top: -9rem;
-  padding: 5rem clamp(1rem, 4vw, 2rem) 2rem;
-  border-radius: 3rem 3rem 0 0;
-  background: linear-gradient(
-    to right,
-    var(--couleur-degrade-principal-debut),
-    var(--couleur-degrade-principal-fin)
-  );
-  overflow-wrap: anywhere;
-}
-
-.page-content-panel > :first-child {
-  margin-block-start: 0;
-}
-
-.portfolio-banner h1 {
-  position: absolute;
-  z-index: 2;
-  top: var(--position-verticale-titre-banniere);
-  left: 50%;
-  margin: 0;
-  width: 90%;
-  line-height: 1;
-  text-align: center;
-  transform: translate(-50%, -50%);
-}
-
-.introduction {
-  padding: 2rem;
-  background-color: var(--couleur-blanc);
-  box-shadow: var(--ombre-panneau);
-}
-
-.home-content-panel .introduction {
-  width: 100%;
-  max-width: 48rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 1rem;
-  margin-inline: auto;
-  border-radius: 0.5rem;
-}
-
-.home-content-panel .introduction > h2,
-.home-content-panel .introduction aside h2 {
-  margin: 0;
-}
-
-.home-content-panel .introduction > p,
-.home-content-panel .introduction aside p {
-  margin: 0;
-}
-
-.home-content-panel .introduction aside {
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--couleur-fond-portfolio-fin);
-  border-radius: 0.375rem;
-  background-color: var(--couleur-fond-portfolio-debut);
-  box-shadow: var(--ombre-panneau);
-}
-
-.card {
-  min-width: 0;
-  max-width: 100%;
-  margin: 1.5rem clamp(1rem, 3vw, 2rem);
-  padding: 1.5rem;
-  border: 1px solid var(--couleur-bordure);
-  border-radius: 0.5rem;
-  background-color: var(--couleur-blanc);
-  box-shadow: var(--ombre-panneau);
-}
-
-.page-content-panel > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.cv-section-title,
-.project-section-title,
-.contact-form-title {
-  margin: 0;
-  padding: 1rem 1.5rem;
-  border: 1px solid var(--couleur-bordure);
-  border-bottom: 0;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background-color: var(--couleur-degrade-principal-fin);
-  color: var(--couleur-blanc);
-  text-align: left;
-}
-
-.cv-section-content.card,
-.project-section-content.card,
-.formulaire-contact {
-  margin: 0;
-  padding-block: 1.5rem;
-  border-radius: 0 0 0.5rem 0.5rem;
-}
-
-.cv-section-content.card,
-.project-section-content.card {
-  padding-inline: 2.25rem;
-}
-
-.project-section-content.card {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.cv-section-inner,
-.project-section-inner {
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-  text-align: left;
-}
-
-.cv-section-inner > :first-child,
-.project-section-inner > :first-child {
-  margin-block-start: 0;
-}
-
-.cv-section-inner > :last-child,
-.project-section-inner > :last-child {
-  margin-block-end: 0;
-}
-
-.cv-summary,
-.project-section-inner > p {
-  text-align: justify;
-}
-
-.cv-banner-content figure,
-.project-section-inner figure {
-  text-align: center;
-}
-
+/* Soulignement animé au survol des liens */
 .top-links a {
   position: relative;
 }
@@ -301,6 +187,171 @@ body {
 .top-links a:focus-visible::after {
   width: calc(100% - 1.5rem);
 }
+
+/* Bannière avec titre centré */
+.portfolio-banner {
+  position: relative;
+  height: 25rem;
+  --position-verticale-titre-banniere: 10.5rem;
+}
+
+.portfolio-banner h1 {
+  position: absolute;
+  z-index: 2;
+  top: var(--position-verticale-titre-banniere);
+  left: 50%;
+  margin: 0;
+  width: 90%;
+  line-height: 1;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+/* =========================================================
+   5. PANNEAU DE CONTENU PRINCIPAL
+   ========================================================= */
+
+.page-content-panel {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  margin-top: -9rem;
+  padding: 5rem clamp(1rem, 4vw, 2rem) 2rem;
+  border-radius: 3rem 3rem 0 0;
+  background: linear-gradient(
+    to right,
+    var(--couleur-degrade-principal-debut),
+    var(--couleur-degrade-principal-fin)
+  );
+  overflow-wrap: anywhere;
+}
+
+.page-content-panel > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-content-panel > :first-child {
+  margin-block-start: 0;
+}
+
+/* =========================================================
+   6. CARTES ET SECTIONS (CV, projets, contact)
+   ========================================================= */
+
+/* Carte : fond blanc, bordure, ombre */
+.card {
+  min-width: 0;
+  max-width: 100%;
+  margin: 1.5rem clamp(1rem, 3vw, 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background-color: var(--couleur-blanc);
+  box-shadow: var(--ombre-panneau);
+}
+
+/* Titre de section (bandeau coloré au-dessus de la carte) */
+.cv-section-title,
+.project-section-title,
+.contact-form-title {
+  margin: 0;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: var(--couleur-degrade-principal-fin);
+  color: var(--couleur-blanc);
+  text-align: left;
+}
+
+/* Contenu de section : carte collée sous le titre */
+.cv-section-content.card,
+.project-section-content.card,
+.formulaire-contact {
+  margin: 0;
+  padding-block: 1.5rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.cv-section-content.card,
+.project-section-content.card {
+  padding-inline: 2.25rem;
+}
+
+.project-section-content.card {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Bloc intérieur centré, texte aligné à gauche */
+.cv-section-inner,
+.project-section-inner {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.cv-section-inner > :first-child,
+.project-section-inner > :first-child {
+  margin-block-start: 0;
+}
+
+.cv-section-inner > :last-child,
+.project-section-inner > :last-child {
+  margin-block-end: 0;
+}
+
+/* Alignements de texte */
+.cv-summary,
+.project-section-inner > p {
+  text-align: justify;
+}
+
+.cv-banner-content figure,
+.project-section-inner figure {
+  text-align: center;
+}
+
+/* =========================================================
+   7. PAGE D'ACCUEIL : bloc d'introduction
+   ========================================================= */
+
+.introduction {
+  padding: 2rem;
+  background-color: var(--couleur-blanc);
+  box-shadow: var(--ombre-panneau);
+}
+
+.home-content-panel .introduction {
+  width: 100%;
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+}
+
+.home-content-panel .introduction > :is(h2, p),
+.home-content-panel .introduction aside :is(h2, p) {
+  margin: 0;
+}
+
+.home-content-panel .introduction aside {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--couleur-fond-portfolio-fin);
+  border-radius: 0.375rem;
+  background-color: var(--couleur-fond-portfolio-debut);
+  box-shadow: var(--ombre-panneau);
+}
+
+/* =========================================================
+   8. RESPONSIVE : écrans larges (à partir de 768 px)
+   ========================================================= */
 
 @media (min-width: 48rem) {
   .top-bar {
@@ -323,18 +374,27 @@ body {
   }
 }
 
+/* =========================================================
+   9. COMPOSANTS UTILITAIRES (Tailwind @apply)
+   ========================================================= */
+
 @layer components {
+  /* Centrage flex */
   .center {
     @apply flex items-center justify-center;
   }
 
+  /* Pastille */
   .badge {
     @apply inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800;
   }
 
+  /* Bouton */
   .btn {
     @apply inline-block rounded-md bg-primaire px-4 py-2 text-sm font-medium text-white hover:opacity-90;
-    transition: opacity 150ms ease, box-shadow 150ms ease;
+    transition:
+      opacity 150ms ease,
+      box-shadow 150ms ease;
   }
 
   .btn:hover {
