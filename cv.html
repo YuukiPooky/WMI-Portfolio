@@ -1,305 +1,194 @@
 <!doctype html>
-
 <html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV – Erine Dumez</title>
     <meta
       name="description"
       content="Consultez le CV d’Erine Dumez : formations, expériences et compétences en communication, création graphique et développement web."
-    />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    >
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link
       rel="preload"
       href="Fonts/New%20Icon%20Script/New-Icon-Script-Exfont1157.otf"
       as="font"
       type="font/otf"
-      crossorigin
-    />
+      crossorigin>
     <link
       rel="preload"
       href="Fonts/Poppins%20Bold/Poppins-Bold.woff2"
       as="font"
       type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="dist/output.css" />
+      crossorigin>
+    <link rel="stylesheet" href="dist/output.css">
     <script src="js/main.js" defer></script>
   </head>
 
   <body>
-    <div class="portfolio-area">
-      <img
-        class="portfolio-texture"
-        src="Images/General/Vagues-768.webp"
-        alt=""
-        width="768"
-        height="768"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <!-- EN-TÊTE -->
-      <header id="haut" class="p-0">
-        <div
-          class="top-bar center flex-wrap gap-2 rounded-b-3xl bg-gradient-to-r from-[var(--couleur-degrade-principal-debut)] to-[var(--couleur-degrade-principal-fin)] px-[25px] py-[9px] shadow-[0_5px_12px_var(--ombre-navigation)] md:justify-between md:gap-4"
-        >
-          <button
-            id="menu-btn"
-            class="rounded px-3 py-2 font-semibold text-white md:hidden"
-            type="button"
-            aria-controls="mobile-menu"
-          >
-            Menu
-          </button>
-          <nav
-            id="mobile-menu"
-            class="top-links hidden w-full flex flex-col flex-wrap items-center justify-center gap-1 md:flex md:w-auto md:flex-1 md:flex-row md:flex-nowrap md:gap-[clamp(0.5rem,1.5vw,1.5rem)]"
-            aria-label="Navigation principale"
-          >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="index.html"
-              >Accueil</a
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="cv.html"
-              >CV</a
-            >
-            <span
-              class="logo order-first m-0 w-full text-center text-xl font-ecriture-manuscrite font-semibold text-white md:order-none md:mx-[clamp(1rem,3vw,3rem)] md:w-auto"
-              >Erine Dumez</span
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="projets.html"
-              >Projets</a
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="contact.html"
-              >Contact</a
-            >
-          </nav>
-        </div>
-      </header>
+    <header class="portfolio-area" id="haut">
+      <nav class="top-bar" aria-label="Navigation principale">
+        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          Menu
+        </button>
+        <ul id="mobile-menu" class="top-links">
+          <li>
+            <a href="index.html">Accueil</a>
+          </li>
+          <li>
+            <a href="cv.html">CV</a>
+          </li>
+          <li class="logo">Erine Dumez</li>
+          <li>
+            <a href="projets.html">Projets</a>
+          </li>
+          <li>
+            <a href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </nav>
 
-      <section class="portfolio-banner cv-banner" aria-label="Présentation">
-        <div class="cv-banner-content">
-          <figure>
-            <img
-              class="photo-profil"
-              src="Images/CV/ErineDumez-384.webp"
-              alt="Portrait d'Erine Dumez, étudiante en DEUST Webmaster et Métiers de l'Internet"
-              width="384"
-              height="384"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </figure>
-          <h1 class="font-ecriture-manuscrite text-[2.75rem] font-normal text-black tracking-wide">
-            Assistante en<br />
-            communication
-          </h1>
-        </div>
+      <section class="portfolio-banner cv-banner" aria-labelledby="page-title">
+        <figure
+          class="photo-profil"
+          role="img"
+          aria-label="Portrait d'Erine Dumez, étudiante en DEUST Webmaster et Métiers de l'Internet"
+        ></figure>
+        <h1 id="page-title">Assistante<br>en communication</h1>
       </section>
-    </div>
+    </header>
 
-    <!-- CONTENU PRINCIPAL -->
-    <main class="page-content-panel cv-main [&+footer]:mt-0">
-      <p class="cv-summary">
+    <main class="page-content-panel cv-main">
+      <p class="page-introduction">
         Étudiante en 1re année de DEUST Webmaster et Métiers de l’Internet, je
         développe des compétences en création graphique, communication digitale
         et conception web. Je recherche une alternance afin de mettre en
         pratique mes connaissances au sein d’une entreprise.
       </p>
 
-      <!-- FORMATIONS -->
-      <section
-        class="cv-section cv-section--markers"
-        aria-labelledby="formations-title"
-      >
-        <h2
-          class="cv-section-title text-2xl font-bold tracking-wide"
-          id="formations-title"
-        >
-          Formations
-        </h2>
-        <div class="cv-section-content card">
-          <div class="cv-section-inner">
-            <h3>DEUST Webmaster et Métiers de l’Internet</h3>
-            <p>
-              <strong>
-                Université du Littoral Côte d’Opale | Calais | 2026 – 2028
-              </strong>
-            </p>
-            <ul>
-              <li>Création de sites web</li>
-              <li>Bases du développement web</li>
-              <li>Maîtrise de la suite Adobe</li>
-              <li>Communication digitale</li>
-            </ul>
+      <section class="cv-section" aria-labelledby="formations-title">
+        <h2 class="cv-section-title" id="formations-title">Formations</h2>
+        <h3>DEUST Webmaster et Métiers de l’Internet</h3>
+        <p>
+          <strong>Université du Littoral Côte d’Opale | Calais | 2026 – 2028</strong>
+        </p>
+        <ul>
+          <li>Création de sites web</li>
+          <li>Bases du développement web</li>
+          <li>Maîtrise de la suite Adobe</li>
+          <li>Communication digitale</li>
+        </ul>
 
-            <h3>DSP Assistant Designer Graphique Multimédia</h3>
-            <p>
-              <strong>
-                Université du Littoral Côte d’Opale | Calais | 2025 – 2026
-              </strong>
-            </p>
-            <ul>
-              <li>Maîtrise de la suite Adobe</li>
-              <li>Création graphique</li>
-              <li>Mise en page</li>
-              <li>Retouche photographique</li>
-              <li>Bases du HTML</li>
-            </ul>
+        <h3>DSP Assistant Designer Graphique Multimédia</h3>
+        <p>
+          <strong>Université du Littoral Côte d’Opale | Calais | 2025 – 2026</strong>
+        </p>
+        <ul>
+          <li>Maîtrise de la suite Adobe</li>
+          <li>Création graphique</li>
+          <li>Mise en page</li>
+          <li>Retouche photographique</li>
+          <li>Bases du HTML</li>
+        </ul>
 
-            <h3>Licence Humanités - Culture et Médias</h3>
-            <p>
-              <strong>
-                Université du Littoral Côte d’Opale | Dunkerque | 2024 – 2025
-              </strong>
-            </p>
-            <ul>
-              <li>Analyse et synthèse en littérature</li>
-              <li>Philosophie</li>
-              <li>Histoire de l’art</li>
-            </ul>
+        <h3>Licence Humanités - Culture et Médias</h3>
+        <p>
+          <strong>Université du Littoral Côte d’Opale | Dunkerque | 2024 – 2025</strong>
+        </p>
+        <ul>
+          <li>Analyse et synthèse en littérature</li>
+          <li>Philosophie</li>
+          <li>Histoire de l’art</li>
+        </ul>
 
-            <h3>DU Tremplin</h3>
-            <p>
-              <strong>
-                Université du Littoral Côte d’Opale | Dunkerque | 2023 – 2024
-              </strong>
-            </p>
-            <ul>
-              <li>Réorientation</li>
-              <li>Recherche de projet professionnel</li>
-            </ul>
+        <h3>DU Tremplin</h3>
+        <p>
+          <strong>Université du Littoral Côte d’Opale | Dunkerque | 2023 – 2024</strong>
+        </p>
+        <ul>
+          <li>Réorientation</li>
+          <li>Recherche de projet professionnel</li>
+        </ul>
 
-            <h3>Baccalauréat général</h3>
-            <p>
-              <strong>Lycée du Noordover | Grande-Synthe | 2020 – 2023</strong>
-            </p>
-            <ul>
-              <li>Arts plastiques</li>
-              <li>HLP : Humanités, Littérature et Philosophie</li>
-            </ul>
-          </div>
-        </div>
+        <h3>Baccalauréat général</h3>
+        <p>
+          <strong>Lycée du Noordover | Grande-Synthe | 2020 – 2023</strong>
+        </p>
+        <ul>
+          <li>Arts plastiques</li>
+          <li>HLP : Humanités, Littérature et Philosophie</li>
+        </ul>
       </section>
 
-      <!-- EXPÉRIENCES -->
-      <section
-        class="cv-section cv-section--markers"
-        aria-labelledby="experiences-title"
-      >
-        <h2
-          class="cv-section-title text-2xl font-bold tracking-wide"
-          id="experiences-title"
-        >
-          Expériences
-        </h2>
-        <div class="cv-section-content card">
-          <div class="cv-section-inner">
-            <h3>Bar du Camping des Dunes</h3>
-            <p>
-              <strong>
-                Employée polyvalente | Gravelines | Du 09/07/2025 au 31/08/2025
-                <br />
-                puis du 03/07/2026 au 28/08/2026
-              </strong>
-            </p>
-            <ul>
-              <li>Préparation des boissons</li>
-              <li>Gestion des paiements</li>
-              <li>Entretien du bar</li>
-            </ul>
+      <section class="cv-section" aria-labelledby="experiences-title">
+        <h2 class="cv-section-title" id="experiences-title">Expériences</h2>
+        <h3>Bar du Camping des Dunes</h3>
+        <p>
+          <strong>
+            Employée polyvalente | Gravelines | Du 09/07/2025 au 31/08/2025 puis
+            du 03/07/2026 au 28/08/2026
+          </strong>
+        </p>
+        <ul>
+          <li>Préparation des boissons</li>
+          <li>Gestion des paiements</li>
+          <li>Entretien du bar</li>
+        </ul>
 
-            <h3>Association Cœur de Ville</h3>
-            <p>
-              <strong>
-                Stage | Grand-Fort-Philippe | Du 23/02/2026 au 22/06/2026
-              </strong>
-            </p>
-            <ul>
-              <li>Refonte de l’identité visuelle de l’association</li>
-              <li>Modernisation du logo de l’association</li>
-              <li>Création et modernisation des logos des différents secteurs</li>
-              <li>Création de la charte graphique</li>
-            </ul>
+        <h3>Association Cœur de Ville</h3>
+        <p>
+          <strong>Stage | Grand-Fort-Philippe | Du 23/02/2026 au 22/06/2026</strong>
+        </p>
+        <ul>
+          <li>Refonte de l’identité visuelle de l’association</li>
+          <li>Modernisation du logo de l’association</li>
+          <li>Création et modernisation des logos des différents secteurs</li>
+          <li>Création de la charte graphique</li>
+        </ul>
 
-            <h3>Restaurant Le 116</h3>
-            <p>
-              <strong>
-                Employée polyvalente | Gravelines | Du 28/06/2024 au 31/07/2024
-              </strong>
-            </p>
-            <ul>
-              <li>Prise de commandes</li>
-              <li>Conseil clients</li>
-              <li>Entretien du restaurant</li>
-            </ul>
-          </div>
-        </div>
+        <h3>Restaurant Le 116</h3>
+        <p>
+          <strong>
+            Employée polyvalente | Gravelines | Du 28/06/2024 au 31/07/2024
+          </strong>
+        </p>
+        <ul>
+          <li>Prise de commandes</li>
+          <li>Conseil clients</li>
+          <li>Entretien du restaurant</li>
+        </ul>
       </section>
 
-      <!-- COMPÉTENCES -->
-      <section
-        class="cv-section cv-section--markers"
-        aria-labelledby="competences-title"
-      >
-        <h2
-          class="cv-section-title text-2xl font-bold tracking-wide"
-          id="competences-title"
-        >
-          Compétences
-        </h2>
-        <div class="cv-section-content card">
-          <div class="cv-section-inner">
-            <h3>Compétences web</h3>
-            <ul>
-              <li>HTML</li>
-              <li>Création de sites web</li>
-              <li>Bases du développement web</li>
-            </ul>
+      <section class="cv-section" aria-labelledby="competences-title">
+        <h2 class="cv-section-title" id="competences-title">Compétences</h2>
+        <h3>Compétences web</h3>
+        <ul>
+          <li>HTML</li>
+          <li>Création de sites web</li>
+          <li>Bases du développement web</li>
+        </ul>
 
-            <h3>Compétences graphiques</h3>
-            <ul>
-              <li>Suite Adobe</li>
-              <li>Création graphique</li>
-              <li>Mise en page</li>
-              <li>Retouche photographique</li>
-              <li>Création d’identités visuelles</li>
-            </ul>
+        <h3>Compétences graphiques</h3>
+        <ul>
+          <li>Suite Adobe</li>
+          <li>Création graphique</li>
+          <li>Mise en page</li>
+          <li>Retouche photographique</li>
+          <li>Création d’identités visuelles</li>
+        </ul>
 
-            <h3>Communication digitale</h3>
-            <ul>
-              <li>Communication digitale</li>
-              <li>Création de contenus visuels</li>
-              <li>Conception de supports de communication</li>
-            </ul>
-          </div>
-        </div>
+        <h3>Communication digitale</h3>
+        <ul>
+          <li>Communication digitale</li>
+          <li>Création de contenus visuels</li>
+          <li>Conception de supports de communication</li>
+        </ul>
       </section>
     </main>
 
-    <!-- PIED DE PAGE -->
-    <footer class="mt-8 bg-gradient-to-r from-[var(--couleur-degrade-principal-debut)] to-[var(--couleur-degrade-principal-fin)] p-6 text-center text-white">
-      <p>
-        <strong>Merci d'avoir consulté mon CV.</strong>
-      </p>
-
-      <address>
-        &copy; 2026 <strong>Erine Dumez</strong>. Tous droits réservés.
-        <br />
-        <a
-          class="text-white transition-colors hover:text-[var(--couleur-fond-portfolio-fin)]"
-          href="#haut"
-          >Haut de page</a
-        >
-      </address>
+    <footer class="site-footer">
+      <p><small>&copy; 2026 Erine Dumez. Tous droits réservés.</small></p>
+      <p><a href="#haut">Haut de page</a></p>
     </footer>
   </body>
 </html>

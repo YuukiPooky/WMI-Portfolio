@@ -60,18 +60,19 @@ body {
 @layer base {
   /* Titres */
   body h1,
-  body h2 {
-    color: var(--couleur-texte-titres);
-    line-height: 1.2;
-  }
-
-  body h1,
   body h2,
   body h3,
   body h4,
   body h5,
   body h6 {
     font-weight: bold;
+  }
+
+  body h1,
+  body h2 {
+    color: var(--couleur-texte-titres);
+    line-height: 1.2;
+    letter-spacing: 0.025em;
   }
 
   body h1 {
@@ -134,42 +135,88 @@ body {
   );
 }
 
-.portfolio-texture {
+.portfolio-area::before {
   position: absolute;
   z-index: 0;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
+  background-image: url("../Images/General/Vagues-768.webp");
+  background-position: left top;
+  background-size: cover;
   pointer-events: none;
   transform: translateY(-44px) scale(1.2);
   transform-origin: top left;
-}
-
-.portfolio-area header {
-  position: relative;
-  z-index: 1;
+  content: "";
 }
 
 /* Barre de navigation */
 .top-bar {
+  display: flex;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+  align-items: center;
   min-height: 3.625rem;
   justify-content: center;
-  padding-inline: 1rem;
+  gap: 0.5rem;
+  padding: 0.5625rem 1rem;
+  border-radius: 0 0 1.5rem 1.5rem;
+  box-shadow: 0 5px 12px var(--ombre-navigation);
 }
 
 .top-links {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   flex: 1 1 100%;
+  gap: 0.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-links.menu-open {
+  display: flex;
 }
 
 .top-links .logo {
+  order: -1;
   flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+  color: var(--couleur-blanc);
+  font-family: "New Icon Script", cursive;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  text-align: center;
+}
+
+#menu-btn {
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--couleur-blanc);
+  font-weight: 600;
 }
 
 /* Soulignement animé au survol des liens */
 .top-links a {
   position: relative;
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--couleur-blanc);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.top-links a:hover {
+  color: var(--couleur-fond-portfolio-fin);
+}
+
+.top-links a:focus-visible {
+  background-color: var(--couleur-fond-focus-navigation);
 }
 
 .top-links a::after {
@@ -191,6 +238,7 @@ body {
 /* Bannière avec titre centré */
 .portfolio-banner {
   position: relative;
+  z-index: 1;
   height: 25rem;
   --position-verticale-titre-banniere: 10.5rem;
 }
@@ -202,13 +250,18 @@ body {
   left: 50%;
   margin: 0;
   width: 90%;
+  color: var(--couleur-texte);
+  font-family: "New Icon Script", cursive;
+  font-size: clamp(1.625rem, 5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
   line-height: 1;
   text-align: center;
   transform: translate(-50%, -50%);
 }
 
 /* =========================================================
-   5. PANNEAU DE CONTENU PRINCIPAL
+   5. PANNEAU DE CONTENU PRINCIPAL + PIED DE PAGE
    ========================================================= */
 
 .page-content-panel {
@@ -235,169 +288,129 @@ body {
   margin-block-start: 0;
 }
 
-/* =========================================================
-   6. CARTES ET SECTIONS (CV, projets, contact)
-   ========================================================= */
-
-/* Carte : fond blanc, bordure, ombre */
-.card {
-  min-width: 0;
-  max-width: 100%;
-  margin: 1.5rem clamp(1rem, 3vw, 2rem);
-  padding: 1.5rem;
-  border: 1px solid var(--couleur-bordure);
-  border-radius: 0.5rem;
-  background-color: var(--couleur-blanc);
-  box-shadow: var(--ombre-panneau);
+.page-introduction {
+  width: calc(100% - 2rem);
+  max-width: 38rem;
+  margin: 2rem auto 3.5rem;
+  color: var(--couleur-blanc);
+  text-align: justify;
 }
 
-/* Titre de section (bandeau coloré au-dessus de la carte) */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid rgb(255 255 255 / 25%);
+  color: var(--couleur-blanc);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer small {
+  opacity: 0.85;
+}
+
+.site-footer a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 9999px;
+  color: var(--couleur-blanc);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Dégradé commun (la 1re déclaration sert de repli pour les anciens navigateurs) */
+.top-bar,
+.site-footer {
+  background: linear-gradient(
+    to right,
+    var(--couleur-degrade-principal-debut),
+    var(--couleur-degrade-principal-fin)
+  );
+  background: linear-gradient(
+    to right in oklab,
+    var(--couleur-degrade-principal-debut),
+    var(--couleur-degrade-principal-fin)
+  );
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--couleur-fond-portfolio-fin);
+  background-color: var(--couleur-fond-focus-navigation);
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--couleur-blanc);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   6. TITRES DE SECTION PARTAGÉS
+   ========================================================= */
+
+/* Bandeau partagé des titres de section */
 .cv-section-title,
 .project-section-title,
 .contact-form-title {
   margin: 0;
   padding: 1rem 1.5rem;
-  border: 1px solid var(--couleur-bordure);
-  border-bottom: 0;
   border-radius: 0.5rem 0.5rem 0 0;
   background-color: var(--couleur-degrade-principal-fin);
   color: var(--couleur-blanc);
   text-align: left;
 }
 
-/* Contenu de section : carte collée sous le titre */
-.cv-section-content.card,
-.project-section-content.card,
-.formulaire-contact {
-  margin: 0;
-  padding-block: 1.5rem;
-  border-radius: 0 0 0.5rem 0.5rem;
-}
-
-.cv-section-content.card,
-.project-section-content.card {
-  padding-inline: 2.25rem;
-}
-
-.project-section-content.card {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-/* Bloc intérieur centré, texte aligné à gauche */
-.cv-section-inner,
-.project-section-inner {
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-  text-align: left;
-}
-
-.cv-section-inner > :first-child,
-.project-section-inner > :first-child {
-  margin-block-start: 0;
-}
-
-.cv-section-inner > :last-child,
-.project-section-inner > :last-child {
-  margin-block-end: 0;
-}
-
-/* Alignements de texte */
-.cv-summary,
-.project-section-inner > p {
-  text-align: justify;
-}
-
-.cv-banner-content figure,
-.project-section-inner figure {
-  text-align: center;
-}
-
 /* =========================================================
-   7. PAGE D'ACCUEIL : bloc d'introduction
-   ========================================================= */
-
-.introduction {
-  padding: 2rem;
-  background-color: var(--couleur-blanc);
-  box-shadow: var(--ombre-panneau);
-}
-
-.home-content-panel .introduction {
-  width: 100%;
-  max-width: 48rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 1rem;
-  margin-inline: auto;
-  border-radius: 0.5rem;
-}
-
-.home-content-panel .introduction > :is(h2, p),
-.home-content-panel .introduction aside :is(h2, p) {
-  margin: 0;
-}
-
-.home-content-panel .introduction aside {
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--couleur-fond-portfolio-fin);
-  border-radius: 0.375rem;
-  background-color: var(--couleur-fond-portfolio-debut);
-  box-shadow: var(--ombre-panneau);
-}
-
-/* =========================================================
-   8. RESPONSIVE : écrans larges (à partir de 768 px)
+   7. RESPONSIVE : écrans larges (à partir de 768 px)
    ========================================================= */
 
 @media (min-width: 48rem) {
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    text-align: left;
+  }
+
   .top-bar {
     justify-content: space-between;
+    gap: 1rem;
     padding-inline: 25px;
   }
 
+  #menu-btn {
+    display: none;
+  }
+
   .top-links {
+    display: flex;
     flex: 1 1 auto;
-    flex-wrap: nowrap;
+    flex-direction: row;
+    width: auto;
+    gap: clamp(0.5rem, 1.5vw, 1.5rem);
   }
 
   .top-links .logo {
+    order: 0;
     flex: 0 1 auto;
+    width: auto;
+    margin-inline: clamp(1rem, 3vw, 3rem);
   }
 
   .page-content-panel {
     padding: 5rem 0 2rem;
     border-radius: 10rem 10rem 0 0;
-  }
-}
-
-/* =========================================================
-   9. COMPOSANTS UTILITAIRES (Tailwind @apply)
-   ========================================================= */
-
-@layer components {
-  /* Centrage flex */
-  .center {
-    @apply flex items-center justify-center;
-  }
-
-  /* Pastille */
-  .badge {
-    @apply inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800;
-  }
-
-  /* Bouton */
-  .btn {
-    @apply inline-block rounded-md bg-primaire px-4 py-2 text-sm font-medium text-white hover:opacity-90;
-    transition:
-      opacity 150ms ease,
-      box-shadow 150ms ease;
-  }
-
-  .btn:hover {
-    box-shadow: var(--ombre-panneau);
   }
 }

@@ -1,316 +1,172 @@
 <!doctype html>
-
 <html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projets – Erine Dumez</title>
     <meta
       name="description"
       content="Découvrez les projets web, graphiques et de communication digitale réalisés par Erine Dumez."
-    />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    >
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link
       rel="preload"
       href="Fonts/New%20Icon%20Script/New-Icon-Script-Exfont1157.otf"
       as="font"
       type="font/otf"
-      crossorigin
-    />
-    <link rel="stylesheet" href="dist/output.css" />
+      crossorigin>
+    <link rel="stylesheet" href="dist/output.css">
     <script src="js/main.js" defer></script>
   </head>
 
   <body>
-    <div class="portfolio-area">
-      <img
-        class="portfolio-texture"
-        src="Images/General/Vagues-768.webp"
-        alt=""
-        width="768"
-        height="768"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <!-- EN-TÊTE -->
-      <header id="haut" class="p-0">
-        <div
-          class="top-bar center flex-wrap gap-2 rounded-b-3xl bg-gradient-to-r from-[var(--couleur-degrade-principal-debut)] to-[var(--couleur-degrade-principal-fin)] px-[25px] py-[9px] shadow-[0_5px_12px_var(--ombre-navigation)] md:justify-between md:gap-4"
+    <header class="portfolio-area" id="haut">
+      <nav class="top-bar" aria-label="Navigation principale">
+        <button
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
-          <button
-            id="menu-btn"
-            class="rounded px-3 py-2 font-semibold text-white md:hidden"
-            type="button"
-            aria-controls="mobile-menu"
-          >
-            Menu
-          </button>
-          <nav
-            id="mobile-menu"
-            class="top-links hidden w-full flex flex-col flex-wrap items-center justify-center gap-1 md:flex md:w-auto md:flex-1 md:flex-row md:flex-nowrap md:gap-[clamp(0.5rem,1.5vw,1.5rem)]"
-            aria-label="Navigation principale"
-          >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="index.html"
-              >Accueil</a
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="cv.html"
-              >CV</a
-            >
-            <span
-              class="logo order-first m-0 w-full text-center text-xl font-ecriture-manuscrite font-semibold text-white md:order-none md:mx-[clamp(1rem,3vw,3rem)] md:w-auto"
-              >Erine Dumez</span
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="projets.html"
-              >Projets</a
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="contact.html"
-              >Contact</a
-            >
-          </nav>
-        </div>
-      </header>
+          Menu
+        </button>
+        <ul id="mobile-menu" class="top-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="cv.html">CV</a></li>
+          <li class="logo">Erine Dumez</li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-      <section class="portfolio-banner projects-banner" aria-label="Portfolio">
-        <h1 class="font-ecriture-manuscrite text-[3.5rem] font-normal text-black tracking-wide">Portfolio</h1>
+      <section class="portfolio-banner" aria-labelledby="page-title">
+        <h1 id="page-title">Portfolio</h1>
       </section>
-    </div>
+    </header>
 
-    <!-- CONTENU PRINCIPAL -->
-    <main class="page-content-panel [&+footer]:mt-0">
-      <section
-        class="projects-list grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        aria-labelledby="projects-list-title"
-      >
+    <main class="page-content-panel">
+      <section class="projects-list" aria-labelledby="projects-list-title">
         <h2 class="sr-only" id="projects-list-title">Galerie de projets</h2>
-        <article
-          class="project-section overflow-hidden rounded-xl bg-white shadow-md"
-          aria-labelledby="project-web-title"
-        >
-          <h2
-            class="project-section-title text-2xl font-bold tracking-wide"
-            id="project-web-title"
-          >
+        <article class="project-section" aria-labelledby="project-web-title">
+          <h2 class="project-section-title" id="project-web-title">
             Création d'un site web
           </h2>
-          <div class="project-section-content card">
-            <div class="project-section-inner">
-              <div
-                class="mb-3 flex flex-wrap gap-2"
-                role="group"
-                aria-label="Compétences mobilisées"
-              >
-                <span class="badge">HTML</span>
-                <span class="badge">CSS</span>
-              </div>
-              <p>
-                Réalisation d'un site web dans le cadre de ma formation en DEUST
-                Webmaster et Métiers de l’Internet. Ce projet m'a permis de
-                mettre en pratique mes connaissances en HTML, de créer une
-                structure de page organisée et de travailler la navigation entre
-                différentes pages.
-              </p>
-            </div>
-          </div>
+          <ul aria-label="Compétences mobilisées">
+            <li class="badge">HTML</li>
+            <li class="badge">CSS</li>
+          </ul>
+          <p>
+            Réalisation d'un site web dans le cadre de ma formation en DEUST
+            Webmaster et Métiers de l’Internet. Ce projet m'a permis de mettre en
+            pratique mes connaissances en HTML, de créer une structure de page
+            organisée et de travailler la navigation entre différentes pages.
+          </p>
         </article>
 
-        <article
-          class="project-section overflow-hidden rounded-xl bg-white shadow-md"
-          aria-labelledby="project-graphic-title"
-        >
-          <h2
-            class="project-section-title text-2xl font-bold tracking-wide"
-            id="project-graphic-title"
-          >
+        <article class="project-section" aria-labelledby="project-graphic-title">
+          <h2 class="project-section-title" id="project-graphic-title">
             Création graphique
           </h2>
-          <div class="project-section-content card">
-            <div class="project-section-inner">
-              <div
-                class="mb-3 flex flex-wrap gap-2"
-                role="group"
-                aria-label="Compétences mobilisées"
-              >
-                <span class="badge">Composition</span>
-                <span class="badge">Suite Adobe</span>
-              </div>
-              <p>
-                Réalisation de différents travaux graphiques dans le cadre de ma
-                formation. Ces projets m'ont permis de développer mes
-                compétences en composition, mise en page, création visuelle et
-                utilisation de la suite Adobe.
-              </p>
-            </div>
-          </div>
+          <ul aria-label="Compétences mobilisées">
+            <li class="badge">Composition</li>
+            <li class="badge">Suite Adobe</li>
+          </ul>
+          <p>
+            Réalisation de différents travaux graphiques dans le cadre de ma
+            formation. Ces projets m'ont permis de développer mes compétences en
+            composition, mise en page, création visuelle et utilisation de la
+            suite Adobe.
+          </p>
         </article>
 
-        <article
-          class="project-section overflow-hidden rounded-xl bg-white shadow-md"
-          aria-labelledby="project-identity-title"
-        >
-          <h2
-            class="project-section-title text-2xl font-bold tracking-wide"
-            id="project-identity-title"
-          >
+        <article class="project-section" aria-labelledby="project-identity-title">
+          <h2 class="project-section-title" id="project-identity-title">
             Refonte d'une identité visuelle
           </h2>
-          <div class="project-section-content card">
-            <div class="project-section-inner">
-              <div
-                class="mb-3 flex flex-wrap gap-2"
-                role="group"
-                aria-label="Compétences mobilisées"
-              >
-                <span class="badge">Identité visuelle</span>
-                <span class="badge">Logo</span>
-              </div>
-              <p>
-                Réalisation d'un projet de refonte de l'identité visuelle d'une
-                association. Le travail comprenait la modernisation du logo, la
-                création de logos pour différents secteurs ainsi que la
-                réalisation d'une charte graphique.
-              </p>
-            </div>
-          </div>
+          <ul aria-label="Compétences mobilisées">
+            <li class="badge">Identité visuelle</li>
+            <li class="badge">Logo</li>
+          </ul>
+          <p>
+            Réalisation d'un projet de refonte de l'identité visuelle d'une
+            association. Le travail comprenait la modernisation du logo, la
+            création de logos pour différents secteurs ainsi que la réalisation
+            d'une charte graphique.
+          </p>
         </article>
 
-        <article
-          class="project-section overflow-hidden rounded-xl bg-white shadow-md"
-          aria-labelledby="project-digital-title"
-        >
-          <h2
-            class="project-section-title text-2xl font-bold tracking-wide"
-            id="project-digital-title"
-          >
+        <article class="project-section" aria-labelledby="project-digital-title">
+          <h2 class="project-section-title" id="project-digital-title">
             Communication digitale
           </h2>
-          <div class="project-section-content card">
-            <div class="project-section-inner">
-              <div
-                class="mb-3 flex flex-wrap gap-2"
-                role="group"
-                aria-label="Compétences mobilisées"
-              >
-                <span class="badge">Communication digitale</span>
-                <span class="badge">Création de contenus</span>
-              </div>
-              <p>
-                Création de contenus numériques dans le but de développer mes
-                compétences en communication digitale. Ce projet m'a permis de
-                travailler la présentation d'informations et la création de
-                supports adaptés à différents usages numériques.
-              </p>
-            </div>
-          </div>
+          <ul aria-label="Compétences mobilisées">
+            <li class="badge">Communication digitale</li>
+            <li class="badge">Création de contenus</li>
+          </ul>
+          <p>
+            Création de contenus numériques dans le but de développer mes
+            compétences en communication digitale. Ce projet m'a permis de
+            travailler la présentation d'informations et la création de
+            supports adaptés à différents usages numériques.
+          </p>
         </article>
       </section>
 
-      <section
-        class="project-gallery overflow-hidden rounded-xl bg-white shadow-md"
-        aria-labelledby="project-gallery-title"
-      >
-        <h2
-          class="project-section-title text-2xl font-bold tracking-wide"
-          id="project-gallery-title"
-        >
+      <section class="project-gallery" aria-labelledby="project-gallery-title">
+        <h2 class="project-section-title" id="project-gallery-title">
           Aperçus de l'identité visuelle
         </h2>
-        <div class="project-section-content card">
-          <div class="project-section-inner project-visuals-grid grid grid-cols-1 gap-4 md:grid-cols-2">
-            <figure class="m-0">
-              <img
-                class="Ancien-Logo-Association"
-                src="Images/Projets/LogoAssociation/AncienLogoAssociation.webp"
-                alt="Ancien logo de l'association"
-                width="400"
-                height="450"
-                loading="lazy"
-                decoding="async"
-              />
+        <ul class="project-visuals-grid">
+          <li>
+            <figure class="project-visual project-visual--ancien">
               <figcaption>Ancien logo de l'association</figcaption>
             </figure>
+          </li>
 
-            <figure class="m-0">
-              <img
-                class="Nouveau-Logo-Association"
-                src="Images/Projets/LogoAssociation/NouveauLogoAssociation.webp"
-                alt="Nouveau logo de l'association"
-                width="527"
-                height="540"
-                loading="lazy"
-                decoding="async"
-              />
+          <li>
+            <figure class="project-visual project-visual--nouveau">
               <figcaption>Nouveau logo de l'association</figcaption>
             </figure>
+          </li>
 
-            <figure class="m-0 sector-logo-figure">
+          <li>
+            <figure class="sector-logo-figure">
               <a
+                class="sector-logo-link sector-logo-board sector-logo-board--ancien"
                 href="Images/Projets/LogosAssociationSecteurs/AnciensLogosSecteursAssociation.webp"
                 target="_blank"
                 rel="noopener"
+                aria-label="Ouvrir la planche des anciens logos des secteurs de l'association"
               >
-                <img
-                  class="sector-logo-board"
-                  src="Images/Projets/LogosAssociationSecteurs/AnciensLogosSecteursAssociation.webp"
-                  alt="Planche des anciens logos des secteurs de l'association"
-                  width="1685"
-                  height="1191"
-                  loading="lazy"
-                  decoding="async"
-                />
               </a>
               <figcaption>
                 Anciens logos des secteurs de l'association
               </figcaption>
             </figure>
+          </li>
 
-            <figure class="m-0 sector-logo-figure">
+          <li>
+            <figure class="sector-logo-figure">
               <a
+                class="sector-logo-link sector-logo-board sector-logo-board--nouveau"
                 href="Images/Projets/LogosAssociationSecteurs/NouveauxLogosSecteursAssociation.webp"
                 target="_blank"
                 rel="noopener"
+                aria-label="Ouvrir la planche des nouveaux logos des secteurs de l'association"
               >
-                <img
-                  class="sector-logo-board"
-                  src="Images/Projets/LogosAssociationSecteurs/NouveauxLogosSecteursAssociation.webp"
-                  alt="Planche des nouveaux logos des secteurs de l'association"
-                  width="1685"
-                  height="1191"
-                  loading="lazy"
-                  decoding="async"
-                />
               </a>
               <figcaption>
                 Nouveaux logos des secteurs de l'association
               </figcaption>
             </figure>
-          </div>
-        </div>
+          </li>
+        </ul>
       </section>
     </main>
 
-    <!-- PIED DE PAGE -->
-    <footer
-      class="mt-8 bg-gradient-to-r from-[var(--couleur-degrade-principal-debut)] to-[var(--couleur-degrade-principal-fin)] p-6 text-center text-white"
-    >
-      <p>
-        <strong>Merci d'avoir consulté mes projets.</strong>
-      </p>
-
-      <address>
-        &copy; 2026 <strong>Erine Dumez</strong>. Tous droits réservés.
-        <br />
-        <a class="text-white transition-colors hover:text-[var(--couleur-fond-portfolio-fin)]" href="#haut"
-          >Haut de page</a
-        >
-      </address>
+    <footer class="site-footer">
+      <p><small>&copy; 2026 Erine Dumez. Tous droits réservés.</small></p>
+      <p><a href="#haut">Haut de page</a></p>
     </footer>
   </body>
 </html>

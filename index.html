@@ -1,98 +1,55 @@
 <!doctype html>
-
 <html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accueil – Erine Dumez</title>
     <meta
       name="description"
       content="Portfolio d’Erine Dumez, étudiante en DEUST Webmaster et Métiers de l’Internet : parcours, compétences et projets."
-    />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    >
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link
       rel="preload"
       href="Fonts/New%20Icon%20Script/New-Icon-Script-Exfont1157.otf"
       as="font"
       type="font/otf"
-      crossorigin
-    />
-    <link rel="stylesheet" href="dist/output.css" />
+      crossorigin>
+    <link rel="stylesheet" href="dist/output.css">
     <script src="js/main.js" defer></script>
   </head>
 
   <body>
-    <div class="portfolio-area">
-      <img
-        class="portfolio-texture"
-        src="Images/General/Vagues-768.webp"
-        alt=""
-        width="768"
-        height="768"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <!-- EN-TÊTE -->
-      <header id="haut" class="p-0">
-        <div
-          class="top-bar center flex-wrap gap-2 rounded-b-3xl bg-gradient-to-r from-[var(--couleur-degrade-principal-debut)] to-[var(--couleur-degrade-principal-fin)] px-[25px] py-[9px] shadow-[0_5px_12px_var(--ombre-navigation)] md:justify-between md:gap-4"
-        >
-          <button
-            id="menu-btn"
-            class="rounded px-3 py-2 font-semibold text-white md:hidden"
-            type="button"
-            aria-controls="mobile-menu"
-          >
-            Menu
-          </button>
-          <nav
-            id="mobile-menu"
-            class="top-links hidden w-full flex flex-col flex-wrap items-center justify-center gap-1 md:flex md:w-auto md:flex-1 md:flex-row md:flex-nowrap md:gap-[clamp(0.5rem,1.5vw,1.5rem)]"
-            aria-label="Navigation principale"
-          >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="index.html"
-              >Accueil</a
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="cv.html"
-              >CV</a
-            >
-            <span
-              class="logo order-first m-0 w-full text-center text-xl font-ecriture-manuscrite font-semibold text-white md:order-none md:mx-[clamp(1rem,3vw,3rem)] md:w-auto"
-              >Erine Dumez</span
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="projets.html"
-              >Projets</a
-            >
-            <a
-              class="rounded px-3 py-2 font-semibold text-white no-underline transition-colors hover:text-[var(--couleur-fond-portfolio-fin)] focus-visible:bg-[var(--couleur-fond-focus-navigation)]"
-              href="contact.html"
-              >Contact</a
-            >
-          </nav>
-        </div>
-      </header>
+    <header class="portfolio-area" id="haut">
+      <nav class="top-bar" aria-label="Navigation principale">
+        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          Menu
+        </button>
+        <ul id="mobile-menu" class="top-links">
+          <li>
+            <a href="index.html">Accueil</a>
+          </li>
+          <li>
+            <a href="cv.html">CV</a>
+          </li>
+          <li class="logo">Erine Dumez</li>
+          <li>
+            <a href="projets.html">Projets</a>
+          </li>
+          <li>
+            <a href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </nav>
 
-      <section class="portfolio-banner" aria-label="Bienvenue !">
-        <h1 class="font-ecriture-manuscrite text-black text-[3.5rem] font-normal tracking-wide">
-          Bienvenue !
-        </h1>
+      <section class="portfolio-banner" aria-labelledby="page-title">
+        <h1 id="page-title">Bienvenue !</h1>
       </section>
-    </div>
+    </header>
 
-    <!-- CONTENU PRINCIPAL -->
-    <main class="page-content-panel home-content-panel [&+footer]:mt-0">
-      <!-- INTRODUCTION -->
+    <main class="page-content-panel home-content-panel">
       <section class="introduction">
-        <h2 class="my-[0.83em] text-2xl font-bold tracking-wide">
-          Bienvenue sur mon portfolio
-        </h2>
-
+        <h2>Bienvenue sur mon portfolio</h2>
         <p>
           Je m'appelle <strong>Erine Dumez</strong> et je suis étudiante en 1re
           année de <strong>DEUST Webmaster et Métiers de l’Internet</strong>. Je
@@ -100,10 +57,8 @@
           digitale et conception web.
         </p>
 
-        <!-- BLOC SECONDAIRE -->
         <aside>
-          <h2 class="my-[0.83em] text-2xl font-bold tracking-wide">À propos de moi</h2>
-
+          <h2>À propos de moi</h2>
           <p>
             Ce site présente mon parcours, mes compétences ainsi que les
             différents projets que j'ai réalisés au cours de ma formation.
@@ -112,21 +67,9 @@
       </section>
     </main>
 
-    <!-- PIED DE PAGE -->
-    <footer
-      class="mt-8 bg-gradient-to-r from-[var(--couleur-degrade-principal-debut)] to-[var(--couleur-degrade-principal-fin)] p-6 text-center text-white"
-    >
-      <p>
-        <strong>Merci d'avoir consulté mon portfolio.</strong>
-      </p>
-
-      <address>
-        &copy; 2026 <strong>Erine Dumez</strong>. Tous droits réservés.
-        <br />
-        <a class="text-white transition-colors hover:text-[var(--couleur-fond-portfolio-fin)]" href="#haut"
-          >Haut de page</a
-        >
-      </address>
+    <footer class="site-footer">
+      <p><small>&copy; 2026 Erine Dumez. Tous droits réservés.</small></p>
+      <p><a href="#haut">Haut de page</a></p>
     </footer>
   </body>
 </html>

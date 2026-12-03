@@ -1,31 +1,34 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const menuBtn = document.querySelector("#menu-btn");
-  const mobileMenu = document.querySelector("#mobile-menu");
+const menuButton = document.querySelector("#menu-btn");
+const mobileMenu = document.querySelector("#mobile-menu");
 
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
-    });
-  }
+if (menuButton && mobileMenu) {
+  menuButton.addEventListener("click", () => {
+    const isExpanded = mobileMenu.classList.toggle("menu-open");
+    menuButton.setAttribute("aria-expanded", String(isExpanded));
+  });
+}
 
-  const contactForm = document.querySelector("#contact-form");
+const contactForm = document.querySelector("#contact-form");
 
-  if (contactForm instanceof HTMLFormElement) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+if (contactForm instanceof HTMLFormElement) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-      const formData = new FormData(contactForm);
-      const subjectField = contactForm.querySelector("#sujet");
-      const subject = subjectField.options[subjectField.selectedIndex].text;
-      const body = [
-        `Nom : ${formData.get("nom")}`,
-        `Adresse e-mail : ${formData.get("email")}`,
-        `Objet : ${subject}`,
-        "",
-        String(formData.get("message")),
-      ].join("\n");
+    const formData = new FormData(contactForm);
+    const subjectField = contactForm.querySelector("#sujet");
+    const subject = subjectField.selectedOptions[0].text;
+    const body = [
+      `Nom : ${formData.get("nom")}`,
+      `Adresse e-mail : ${formData.get("email")}`,
+      `Objet : ${subject}`,
+      "",
+      String(formData.get("message")),
+    ].join("\n");
 
-      window.location.href = `mailto:Erinedumez@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  }
-});
+    const mailtoUrl =
+      `mailto:Erinedumez@hotmail.com?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+  });
+}

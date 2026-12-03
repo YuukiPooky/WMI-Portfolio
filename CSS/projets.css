@@ -6,15 +6,49 @@
 }
 
 .projects-list {
-  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
 }
 
-.project-gallery > .project-section-content.card {
+.project-section,
+.project-gallery {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: var(--couleur-blanc);
+  box-shadow: var(--ombre-panneau);
+}
+
+.project-section > p {
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.project-gallery > .project-visuals-grid {
   padding-block: 2.5rem;
 }
 
+.project-section > :not(.project-section-title) {
+  margin-inline: 2.25rem;
+}
+
+.project-section > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.5rem 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
 .project-visuals-grid {
+  display: grid;
   width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .project-visuals-grid figure {
@@ -22,32 +56,71 @@
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
+  margin: 0;
+  text-align: center;
 }
 
 .project-visuals-grid .sector-logo-figure {
   margin-block-start: 1rem;
 }
 
-.project-visuals-grid img {
-  width: auto;
+.project-visuals-grid .sector-logo-link {
+  display: block;
+}
+
+.project-visuals-grid .sector-logo-board,
+.project-visuals-grid .project-visual::before {
+  display: block;
   max-width: 100%;
-  max-height: 12rem;
-  object-fit: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.project-visuals-grid .project-visual::before {
+  content: "";
 }
 
 .project-visuals-grid .sector-logo-board {
-  max-height: 20rem;
+  width: min(100%, 28.3rem);
+  aspect-ratio: 1685 / 1191;
 }
 
-.Ancien-Logo-Association {
+.project-visuals-grid .project-visual--ancien::before {
   width: 150px;
-  max-width: 100%;
-  height: auto;
+  aspect-ratio: 400 / 450;
+  background-image: url("../Images/Projets/LogoAssociation/AncienLogoAssociation.webp");
 }
 
-.project-visuals-grid .Nouveau-Logo-Association {
+.project-visuals-grid .project-visual--nouveau::before {
   width: 200px;
-  max-width: 100%;
-  height: auto;
-  max-height: 13rem;
+  aspect-ratio: 527 / 540;
+  background-image: url("../Images/Projets/LogoAssociation/NouveauLogoAssociation.webp");
+}
+
+.sector-logo-board--ancien {
+  background-image: url("../Images/Projets/LogosAssociationSecteurs/AnciensLogosSecteursAssociation.webp");
+}
+
+.sector-logo-board--nouveau {
+  background-image: url("../Images/Projets/LogosAssociationSecteurs/NouveauxLogosSecteursAssociation.webp");
+}
+
+@media (min-width: 48rem) {
+  .project-visuals-grid,
+  .projects-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .projects-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@layer components {
+  .badge {
+    @apply inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800;
+  }
 }

@@ -1,0 +1,28 @@
+.introduction {
+  padding: 2rem;
+  background-color: var(--couleur-blanc);
+  box-shadow: var(--ombre-panneau);
+}
+
+.home-content-panel .introduction {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+}
+
+.home-content-panel .introduction > :is(h2, p),
+.home-content-panel .introduction aside :is(h2, p) {
+  margin: 0;
+}
+
+.home-content-panel .introduction aside {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--couleur-fond-portfolio-fin);
+  border-radius: 0.375rem;
+  background-color: var(--couleur-fond-portfolio-debut);
+  box-shadow: var(--ombre-panneau);
+}
