@@ -1,15 +1,18 @@
+/* Couleurs */
 :root {
   --couleur-blanc: #ffffff;
   --couleur-texte: #000000;
-  --couleur-texte-titres: #000000;
-  --couleur-bordure: #cbd5e1;
+  --couleur-bordure: #ffffff;
   --couleur-degrade-principal-debut: #a30b37;
   --couleur-degrade-principal-fin: #d7124b;
-  --couleur-fond-focus-navigation: #7d082a;
   --couleur-contour-focus: #60a5fa;
-  --ombre-navigation: rgb(80 0 25 / 32%);
   --couleur-fond-portfolio-debut: #f7eff0;
   --couleur-fond-portfolio-fin: #ffcaca;
-  --ombre-panneau: 5px 6px 12px rgb(0 0 0 / 18%);
+
+  /* Ombres */
+  --ombre-navigation: rgb(80 0 25 / 32%);
+  --ombre-panneau: 0.3125rem 0.375rem 0.75rem rgb(0 0 0 / 18%);
+
+  /* Typographie */
   --police-corps: system-ui, -apple-system, "Segoe UI", sans-serif;
 }

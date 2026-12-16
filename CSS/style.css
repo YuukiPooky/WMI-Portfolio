@@ -1,21 +1,4 @@
-/* =========================================================
-   1. POLICES
-   ========================================================= */
-
-/* Poppins Bold (titres) */
-@font-face {
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../Fonts/Poppins%20Bold/Poppins-Bold.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-/* New Icon Script (écriture manuscrite) */
+/* POLICES */
 @font-face {
   font-family: "New Icon Script";
   font-style: normal;
@@ -25,9 +8,15 @@
     format("opentype");
 }
 
-/* =========================================================
-   2. BASE : réinitialisation, défilement, corps de page
-   ========================================================= */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../Fonts/Poppins%20Bold/Poppins-Bold.woff2") format("woff2");
+}
+
+/* BASE : réinitialisation, défilement, corps de page */
 
 *,
 *::before,
@@ -53,24 +42,39 @@ body {
   line-height: 1.6;
 }
 
-/* =========================================================
-   3. STYLES PAR DÉFAUT DES BALISES (titres, texte, listes…)
-   ========================================================= */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(calc(-100% - 1rem));
+  border-radius: 0.375rem;
+  background-color: var(--couleur-blanc);
+  color: var(--couleur-degrade-principal-debut);
+  font-weight: 600;
+  box-shadow: var(--ombre-panneau);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--couleur-contour-focus);
+  outline-offset: 2px;
+}
+
+/* Styles par défaut des balises */
 
 @layer base {
   /* Titres */
   body h1,
   body h2,
-  body h3,
-  body h4,
-  body h5,
-  body h6 {
+  body h3 {
     font-weight: bold;
   }
 
   body h1,
   body h2 {
-    color: var(--couleur-texte-titres);
+    color: var(--couleur-texte);
     line-height: 1.2;
     letter-spacing: 0.025em;
   }
@@ -91,20 +95,20 @@ body {
     @apply font-titre text-slate-900;
   }
 
-  /* Texte, listes, figures, liens, images */
+  /* Texte, listes, figures, liens et images */
   p {
     margin: 0 0 1rem;
   }
 
   body ul {
     margin-block: 1em;
-    padding-inline-start: 40px;
+    padding-inline-start: 2.5rem;
     list-style-type: disc;
   }
 
   body figure {
     margin-block: 1em;
-    margin-inline: 40px;
+    margin-inline: 2.5rem;
   }
 
   body a {
@@ -118,12 +122,10 @@ body {
   }
 }
 
-/* =========================================================
-   4. STRUCTURE DE PAGE : zone du haut, navigation, bannière
-   ========================================================= */
+/* Structure du haut de page */
 
-/* Zone du haut (fond dégradé + texture) */
-.portfolio-area {
+/* Fond de la zone d'en-tête */
+#haut {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -143,37 +145,27 @@ body {
   background-position: left top;
   background-size: cover;
   pointer-events: none;
-  transform: translateY(-44px) scale(1.2);
+  transform: translateY(-2.75rem) scale(1.2);
   transform-origin: top left;
   content: "";
 }
 
-/* Barre de navigation */
+/* Navigation principale */
 .top-bar {
-  display: flex;
   position: relative;
   z-index: 2;
-  flex-wrap: wrap;
-  align-items: center;
   min-height: 3.625rem;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5625rem 1rem;
   border-radius: 0 0 1.5rem 1.5rem;
-  box-shadow: 0 5px 12px var(--ombre-navigation);
+  box-shadow: 0 0.3125rem 0.75rem var(--ombre-navigation);
 }
 
-.top-links {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 100%;
-  gap: 0.25rem;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.top-bar,
+.site-footer {
+  background: linear-gradient(
+    to right,
+    var(--couleur-degrade-principal-debut),
+    var(--couleur-degrade-principal-fin)
+  );
 }
 
 .top-links.menu-open {
@@ -193,30 +185,16 @@ body {
   text-align: center;
 }
 
-#menu-btn {
-  border-radius: 0.25rem;
-  padding: 0.5rem 0.75rem;
-  color: var(--couleur-blanc);
-  font-weight: 600;
-}
-
-/* Soulignement animé au survol des liens */
+/* Liens de navigation */
 .top-links a {
   position: relative;
   border-radius: 0.25rem;
   padding: 0.5rem 0.75rem;
-  color: var(--couleur-blanc);
-  font-weight: 600;
   text-decoration: none;
-  transition: color 150ms ease;
-}
-
-.top-links a:hover {
-  color: var(--couleur-fond-portfolio-fin);
 }
 
 .top-links a:focus-visible {
-  background-color: var(--couleur-fond-focus-navigation);
+  background-color: var(--couleur-degrade-principal-debut);
 }
 
 .top-links a::after {
@@ -231,38 +209,34 @@ body {
 }
 
 .top-links a:hover::after,
-.top-links a:focus-visible::after {
+.top-links a:focus-visible::after,
+.top-links a[aria-current="page"]::after {
   width: calc(100% - 1.5rem);
 }
 
-/* Bannière avec titre centré */
+/* Bannière avec titre */
 .portfolio-banner {
   position: relative;
   z-index: 1;
   height: 25rem;
-  --position-verticale-titre-banniere: 10.5rem;
 }
 
-.portfolio-banner h1 {
+.portfolio-banner h1,
+.portfolio-banner .banner-title {
   position: absolute;
   z-index: 2;
-  top: var(--position-verticale-titre-banniere);
+  top: 10.5rem;
   left: 50%;
   margin: 0;
   width: 90%;
   color: var(--couleur-texte);
   font-family: "New Icon Script", cursive;
-  font-size: clamp(1.625rem, 5vw, 3.5rem);
-  font-weight: 400;
-  letter-spacing: 0.025em;
   line-height: 1;
   text-align: center;
   transform: translate(-50%, -50%);
 }
 
-/* =========================================================
-   5. PANNEAU DE CONTENU PRINCIPAL + PIED DE PAGE
-   ========================================================= */
+/* Panneau de contenu principal */
 
 .page-content-panel {
   position: relative;
@@ -284,6 +258,13 @@ body {
   max-width: 100%;
 }
 
+/* Cartes et panneaux */
+.card {
+  padding: 1rem;
+  border: 1px solid var(--couleur-bordure);
+  background-color: var(--couleur-blanc);
+}
+
 .page-content-panel > :first-child {
   margin-block-start: 0;
 }
@@ -296,15 +277,9 @@ body {
   text-align: justify;
 }
 
+/* Pied de page */
 .site-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1.25rem clamp(1rem, 3vw, 2rem);
   border-top: 1px solid rgb(255 255 255 / 25%);
-  color: var(--couleur-blanc);
-  text-align: center;
 }
 
 .site-footer p {
@@ -330,25 +305,10 @@ body {
     color 150ms ease;
 }
 
-/* Dégradé commun (la 1re déclaration sert de repli pour les anciens navigateurs) */
-.top-bar,
-.site-footer {
-  background: linear-gradient(
-    to right,
-    var(--couleur-degrade-principal-debut),
-    var(--couleur-degrade-principal-fin)
-  );
-  background: linear-gradient(
-    to right in oklab,
-    var(--couleur-degrade-principal-debut),
-    var(--couleur-degrade-principal-fin)
-  );
-}
-
 .site-footer a:hover,
 .site-footer a:focus-visible {
   color: var(--couleur-fond-portfolio-fin);
-  background-color: var(--couleur-fond-focus-navigation);
+  background-color: var(--couleur-degrade-principal-debut);
 }
 
 .site-footer a:focus-visible {
@@ -356,11 +316,9 @@ body {
   outline-offset: 2px;
 }
 
-/* =========================================================
-   6. TITRES DE SECTION PARTAGÉS
-   ========================================================= */
+/* Titres de section partagés */
 
-/* Bandeau partagé des titres de section */
+/* Bandeaux des titres */
 .cv-section-title,
 .project-section-title,
 .contact-form-title {
@@ -372,36 +330,9 @@ body {
   text-align: left;
 }
 
-/* =========================================================
-   7. RESPONSIVE : écrans larges (à partir de 768 px)
-   ========================================================= */
+/* RESPONSIVE : écrans larges */
 
 @media (min-width: 48rem) {
-  .site-footer {
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    text-align: left;
-  }
-
-  .top-bar {
-    justify-content: space-between;
-    gap: 1rem;
-    padding-inline: 25px;
-  }
-
-  #menu-btn {
-    display: none;
-  }
-
-  .top-links {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: row;
-    width: auto;
-    gap: clamp(0.5rem, 1.5vw, 1.5rem);
-  }
-
   .top-links .logo {
     order: 0;
     flex: 0 1 auto;

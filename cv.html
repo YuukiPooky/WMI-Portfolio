@@ -1,64 +1,97 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV – Erine Dumez</title>
     <meta
       name="description"
       content="Consultez le CV d’Erine Dumez : formations, expériences et compétences en communication, création graphique et développement web."
-    >
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
       href="Fonts/New%20Icon%20Script/New-Icon-Script-Exfont1157.otf"
       as="font"
       type="font/otf"
-      crossorigin>
-    <link
-      rel="preload"
-      href="Fonts/Poppins%20Bold/Poppins-Bold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin>
-    <link rel="stylesheet" href="dist/output.css">
+      crossorigin
+    />
+    <link rel="stylesheet" href="dist/output.css" />
     <script src="js/main.js" defer></script>
   </head>
 
   <body>
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
     <header class="portfolio-area" id="haut">
-      <nav class="top-bar" aria-label="Navigation principale">
-        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <nav
+        class="top-bar flex flex-wrap items-center justify-center gap-2 px-4 py-2 text-white md:justify-between md:gap-4 md:px-6"
+        aria-label="Navigation principale"
+      >
+        <button
+          id="menu-btn"
+          class="rounded px-3 py-2 font-semibold text-white md:hidden"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
           Menu
         </button>
-        <ul id="mobile-menu" class="top-links">
+        <ul
+          id="mobile-menu"
+          class="top-links hidden basis-full list-none items-center justify-center gap-1 p-0 md:flex md:basis-auto md:flex-auto md:flex-row md:gap-6 md:w-auto m-0 w-full flex-col"
+        >
           <li>
-            <a href="index.html">Accueil</a>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="index.html"
+              >Accueil</a
+            >
           </li>
           <li>
-            <a href="cv.html">CV</a>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="cv.html"
+              aria-current="page"
+              >CV</a
+            >
           </li>
           <li class="logo">Erine Dumez</li>
           <li>
-            <a href="projets.html">Projets</a>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="projets.html"
+              >Projets</a
+            >
           </li>
           <li>
-            <a href="contact.html">Contact</a>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="contact.html"
+              >Contact</a
+            >
           </li>
         </ul>
       </nav>
 
       <section class="portfolio-banner cv-banner" aria-labelledby="page-title">
-        <figure
+        <img
           class="photo-profil"
-          role="img"
-          aria-label="Portrait d'Erine Dumez, étudiante en DEUST Webmaster et Métiers de l'Internet"
-        ></figure>
-        <h1 id="page-title">Assistante<br>en communication</h1>
+          src="Images/CV/ErineDumez-384.webp"
+          alt="Portrait d'Erine Dumez, étudiante en DEUST Webmaster et Métiers de l'Internet"
+          width="384"
+          height="384"
+          fetchpriority="high"
+        />
+        <h1
+          class="text-[clamp(1.625rem,5vw,3.5rem)] font-normal tracking-wide"
+          id="page-title"
+        >
+          Assistante<br />en communication
+        </h1>
       </section>
     </header>
 
-    <main class="page-content-panel cv-main">
+    <main class="page-content-panel cv-main" id="contenu" tabindex="-1">
       <p class="page-introduction">
         Étudiante en 1re année de DEUST Webmaster et Métiers de l’Internet, je
         développe des compétences en création graphique, communication digitale
@@ -66,11 +99,18 @@
         pratique mes connaissances au sein d’une entreprise.
       </p>
 
-      <section class="cv-section" aria-labelledby="formations-title">
-        <h2 class="cv-section-title" id="formations-title">Formations</h2>
+      <section class="cv-section card" aria-labelledby="formations-title">
+        <h2
+          class="cv-section-title text-2xl font-bold tracking-wide"
+          id="formations-title"
+        >
+          Formations
+        </h2>
         <h3>DEUST Webmaster et Métiers de l’Internet</h3>
         <p>
-          <strong>Université du Littoral Côte d’Opale | Calais | 2026 – 2028</strong>
+          <strong
+            >Université du Littoral Côte d’Opale | Calais | 2026 – 2028</strong
+          >
         </p>
         <ul>
           <li>Création de sites web</li>
@@ -81,7 +121,9 @@
 
         <h3>DSP Assistant Designer Graphique Multimédia</h3>
         <p>
-          <strong>Université du Littoral Côte d’Opale | Calais | 2025 – 2026</strong>
+          <strong
+            >Université du Littoral Côte d’Opale | Calais | 2025 – 2026</strong
+          >
         </p>
         <ul>
           <li>Maîtrise de la suite Adobe</li>
@@ -93,7 +135,10 @@
 
         <h3>Licence Humanités - Culture et Médias</h3>
         <p>
-          <strong>Université du Littoral Côte d’Opale | Dunkerque | 2024 – 2025</strong>
+          <strong
+            >Université du Littoral Côte d’Opale | Dunkerque | 2024 –
+            2025</strong
+          >
         </p>
         <ul>
           <li>Analyse et synthèse en littérature</li>
@@ -103,7 +148,10 @@
 
         <h3>DU Tremplin</h3>
         <p>
-          <strong>Université du Littoral Côte d’Opale | Dunkerque | 2023 – 2024</strong>
+          <strong
+            >Université du Littoral Côte d’Opale | Dunkerque | 2023 –
+            2024</strong
+          >
         </p>
         <ul>
           <li>Réorientation</li>
@@ -120,8 +168,13 @@
         </ul>
       </section>
 
-      <section class="cv-section" aria-labelledby="experiences-title">
-        <h2 class="cv-section-title" id="experiences-title">Expériences</h2>
+      <section class="cv-section card" aria-labelledby="experiences-title">
+        <h2
+          class="cv-section-title text-2xl font-bold tracking-wide"
+          id="experiences-title"
+        >
+          Expériences
+        </h2>
         <h3>Bar du Camping des Dunes</h3>
         <p>
           <strong>
@@ -137,7 +190,9 @@
 
         <h3>Association Cœur de Ville</h3>
         <p>
-          <strong>Stage | Grand-Fort-Philippe | Du 23/02/2026 au 22/06/2026</strong>
+          <strong
+            >Stage | Grand-Fort-Philippe | Du 23/02/2026 au 22/06/2026</strong
+          >
         </p>
         <ul>
           <li>Refonte de l’identité visuelle de l’association</li>
@@ -159,8 +214,13 @@
         </ul>
       </section>
 
-      <section class="cv-section" aria-labelledby="competences-title">
-        <h2 class="cv-section-title" id="competences-title">Compétences</h2>
+      <section class="cv-section card" aria-labelledby="competences-title">
+        <h2
+          class="cv-section-title text-2xl font-bold tracking-wide"
+          id="competences-title"
+        >
+          Compétences
+        </h2>
         <h3>Compétences web</h3>
         <ul>
           <li>HTML</li>
@@ -186,7 +246,9 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer
+      class="site-footer flex flex-col items-center gap-2 p-4 text-center text-white md:flex-row md:justify-between md:gap-x-8 md:gap-y-4 md:px-6 md:text-left"
+    >
       <p><small>&copy; 2026 Erine Dumez. Tous droits réservés.</small></p>
       <p><a href="#haut">Haut de page</a></p>
     </footer>

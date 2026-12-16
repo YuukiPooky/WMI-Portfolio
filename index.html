@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
@@ -20,54 +20,66 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
     <header class="portfolio-area" id="haut">
-      <nav class="top-bar" aria-label="Navigation principale">
-        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <nav
+        class="top-bar flex flex-wrap items-center justify-center gap-2 px-4 py-2 text-white md:justify-between md:gap-4 md:px-6"
+        aria-label="Navigation principale"
+      >
+        <button
+          id="menu-btn"
+          class="rounded px-3 py-2 font-semibold text-white md:hidden"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
           Menu
         </button>
-        <ul id="mobile-menu" class="top-links">
+        <ul
+          id="mobile-menu"
+          class="top-links hidden basis-full list-none items-center justify-center gap-1 p-0 md:flex md:basis-auto md:flex-auto md:flex-row md:gap-6 md:w-auto m-0 w-full flex-col"
+        >
           <li>
-            <a href="index.html">Accueil</a>
+            <a class="font-semibold text-white transition-colors hover:text-rose-200" href="index.html" aria-current="page">Accueil</a>
           </li>
           <li>
-            <a href="cv.html">CV</a>
+            <a class="font-semibold text-white transition-colors hover:text-rose-200" href="cv.html">CV</a>
           </li>
           <li class="logo">Erine Dumez</li>
           <li>
-            <a href="projets.html">Projets</a>
+            <a class="font-semibold text-white transition-colors hover:text-rose-200" href="projets.html">Projets</a>
           </li>
           <li>
-            <a href="contact.html">Contact</a>
+            <a class="font-semibold text-white transition-colors hover:text-rose-200" href="contact.html">Contact</a>
           </li>
         </ul>
       </nav>
 
       <section class="portfolio-banner" aria-labelledby="page-title">
-        <h1 id="page-title">Bienvenue !</h1>
+        <h1
+          class="banner-title text-[clamp(1.625rem,5vw,3.5rem)] font-normal tracking-wide"
+          id="page-title"
+        >
+          Bienvenue !
+        </h1>
       </section>
     </header>
 
-    <main class="page-content-panel home-content-panel">
+    <main class="page-content-panel home-content-panel" id="contenu" tabindex="-1">
       <section class="introduction">
-        <h2>Bienvenue sur mon portfolio</h2>
+        <h2 class="text-3xl font-bold tracking-wide">Bienvenue sur mon portfolio</h2>
         <p>
           Je m'appelle <strong>Erine Dumez</strong> et je suis étudiante en 1re
           année de <strong>DEUST Webmaster et Métiers de l’Internet</strong>. Je
           développe mes compétences en création graphique, communication
           digitale et conception web.
         </p>
-
-        <aside>
-          <h2>À propos de moi</h2>
-          <p>
-            Ce site présente mon parcours, mes compétences ainsi que les
-            différents projets que j'ai réalisés au cours de ma formation.
-          </p>
-        </aside>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer
+      class="site-footer flex flex-col items-center gap-2 p-4 text-center text-white md:flex-row md:justify-between md:gap-x-8 md:gap-y-4 md:px-6 md:text-left"
+    >
       <p><small>&copy; 2026 Erine Dumez. Tous droits réservés.</small></p>
       <p><a href="#haut">Haut de page</a></p>
     </footer>

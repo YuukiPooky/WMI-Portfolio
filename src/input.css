@@ -1,13 +1,17 @@
 @import "tailwindcss";
+
+/* Imports des règles communes */
 @import "../CSS/variables.css";
 @import "../CSS/style.css";
+
+/* Imports des règles propres aux pages */
 @import "../CSS/index.css";
 @import "../CSS/cv.css";
 @import "../CSS/contact.css";
 @import "../CSS/projets.css";
 
+/* Thème Tailwind */
 @theme {
   --color-primaire: #e11d48;
   --font-titre: "Poppins", sans-serif;
-  --font-ecriture-manuscrite: "New Icon Script", cursive;
 }

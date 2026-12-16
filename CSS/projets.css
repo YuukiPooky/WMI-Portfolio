@@ -1,22 +1,30 @@
-.projects-list,
-.project-gallery {
+/* Grille principale des projets */
+.projects-list {
   width: calc(100% - 2rem);
   max-width: 75rem;
   margin: 3.5rem auto;
-}
-
-.projects-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
   gap: 1.5rem;
+  min-width: 0;
+  margin-bottom: 1.5rem;
 }
 
-.project-section,
-.project-gallery {
-  overflow: hidden;
-  border-radius: 0.75rem;
-  background-color: var(--couleur-blanc);
-  box-shadow: var(--ombre-panneau);
+/* Composants Tailwind des projets */
+@layer components {
+  .project-card {
+    @apply overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-md transition-shadow;
+  }
+}
+
+@utility ombre-nette {
+  box-shadow: 0.25rem 0.25rem 0 #0f172a;
+}
+
+/* Cartes des projets */
+.project-section {
+  min-width: 0;
+  align-self: start;
 }
 
 .project-section > p {
@@ -24,15 +32,37 @@
   text-align: justify;
 }
 
-.project-gallery > .project-visuals-grid {
-  padding-block: 2.5rem;
+/* Couverture du Livret */
+.project-booklet-figure {
+  margin-block: 0 1.5rem;
+  text-align: center;
 }
 
+.project-booklet-image {
+  display: block;
+  width: auto;
+  max-width: min(100%, 20rem);
+  height: auto;
+  max-height: 20rem;
+  margin-inline: auto;
+  border: 1px solid #000;
+}
+
+.project-section > .project-section-title {
+  margin: -1rem -1rem 0;
+}
+
+/* Espacement intérieur des cartes */
 .project-section > :not(.project-section-title) {
-  margin-inline: 2.25rem;
+  margin-inline: 1.25rem;
 }
 
-.project-section > ul {
+.project-section > :last-child {
+  margin-bottom: 0.5rem;
+}
+
+/* Étiquettes des compétences */
+.project-section > ul[aria-label="Compétences mobilisées"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -41,6 +71,12 @@
   list-style: none;
 }
 
+/* Listes de visuels */
+.project-section > .project-visuals-grid {
+  width: auto;
+}
+
+/* Galeries de visuels */
 .project-visuals-grid {
   display: grid;
   width: 100%;
@@ -60,65 +96,53 @@
   text-align: center;
 }
 
-.project-visuals-grid .sector-logo-figure {
-  margin-block-start: 1rem;
-}
-
 .project-visuals-grid .sector-logo-link {
   display: block;
 }
 
-.project-visuals-grid .sector-logo-board,
-.project-visuals-grid .project-visual::before {
+.project-visuals-grid .sector-logo-board img,
+.project-visuals-grid .project-visual img {
   display: block;
   max-width: 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-}
-
-.project-visuals-grid .project-visual::before {
-  content: "";
+  height: auto;
+  object-fit: contain;
 }
 
 .project-visuals-grid .sector-logo-board {
   width: min(100%, 28.3rem);
-  aspect-ratio: 1685 / 1191;
 }
 
-.project-visuals-grid .project-visual--ancien::before {
-  width: 150px;
-  aspect-ratio: 400 / 450;
-  background-image: url("../Images/Projets/LogoAssociation/AncienLogoAssociation.webp");
+.project-association-logos .project-visual img {
+  width: auto;
+  height: 9.375rem;
 }
 
-.project-visuals-grid .project-visual--nouveau::before {
-  width: 200px;
-  aspect-ratio: 527 / 540;
-  background-image: url("../Images/Projets/LogoAssociation/NouveauLogoAssociation.webp");
+.project-association-logos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.sector-logo-board--ancien {
-  background-image: url("../Images/Projets/LogosAssociationSecteurs/AnciensLogosSecteursAssociation.webp");
-}
-
-.sector-logo-board--nouveau {
-  background-image: url("../Images/Projets/LogosAssociationSecteurs/NouveauxLogosSecteursAssociation.webp");
-}
-
+/* Responsive des projets */
 @media (min-width: 48rem) {
-  .project-visuals-grid,
-  .projects-list {
+  .project-visuals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-sector-logos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 70.999rem) {
+  .project-sector-logos-card {
+    grid-column: 1 / -1;
+  }
+
+  .project-sector-logos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 64rem) {
-  .projects-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
+/* Étiquettes générales */
 @layer components {
   .badge {
     @apply inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800;

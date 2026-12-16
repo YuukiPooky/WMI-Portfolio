@@ -1,170 +1,244 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projets – Erine Dumez</title>
     <meta
       name="description"
       content="Découvrez les projets web, graphiques et de communication digitale réalisés par Erine Dumez."
-    >
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
       href="Fonts/New%20Icon%20Script/New-Icon-Script-Exfont1157.otf"
       as="font"
       type="font/otf"
-      crossorigin>
-    <link rel="stylesheet" href="dist/output.css">
+      crossorigin
+    />
+    <link rel="stylesheet" href="dist/output.css" />
     <script src="js/main.js" defer></script>
   </head>
 
   <body>
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
     <header class="portfolio-area" id="haut">
-      <nav class="top-bar" aria-label="Navigation principale">
+      <nav
+        class="top-bar flex flex-wrap items-center justify-center gap-2 px-4 py-2 text-white md:justify-between md:gap-4 md:px-6"
+        aria-label="Navigation principale"
+      >
         <button
           id="menu-btn"
+          class="rounded px-3 py-2 font-semibold text-white md:hidden"
           type="button"
           aria-expanded="false"
           aria-controls="mobile-menu"
         >
           Menu
         </button>
-        <ul id="mobile-menu" class="top-links">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="cv.html">CV</a></li>
+        <ul
+          id="mobile-menu"
+          class="top-links hidden basis-full list-none items-center justify-center gap-1 p-0 md:flex md:basis-auto md:flex-auto md:flex-row md:gap-6 md:w-auto m-0 w-full flex-col"
+        >
+          <li>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="index.html"
+              >Accueil</a
+            >
+          </li>
+          <li>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="cv.html"
+              >CV</a
+            >
+          </li>
           <li class="logo">Erine Dumez</li>
-          <li><a href="projets.html">Projets</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="projets.html"
+              aria-current="page"
+              >Projets</a
+            >
+          </li>
+          <li>
+            <a
+              class="font-semibold text-white transition-colors hover:text-rose-200"
+              href="contact.html"
+              >Contact</a
+            >
+          </li>
         </ul>
       </nav>
 
       <section class="portfolio-banner" aria-labelledby="page-title">
-        <h1 id="page-title">Portfolio</h1>
+        <h1
+          class="text-[clamp(1.625rem,5vw,3.5rem)] font-normal tracking-wide"
+          id="page-title"
+        >
+          Mes projets
+        </h1>
       </section>
     </header>
 
-    <main class="page-content-panel">
+    <main class="page-content-panel" id="contenu" tabindex="-1">
       <section class="projects-list" aria-labelledby="projects-list-title">
-        <h2 class="sr-only" id="projects-list-title">Galerie de projets</h2>
-        <article class="project-section" aria-labelledby="project-web-title">
-          <h2 class="project-section-title" id="project-web-title">
-            Création d'un site web
+        <h2
+          class="sr-only text-2xl font-bold tracking-wide"
+          id="projects-list-title"
+        >
+          Galerie de projets
+        </h2>
+        <article
+          class="project-section project-card hover:ombre-nette"
+          aria-labelledby="project-booklet-title"
+        >
+          <h2
+            class="project-section-title text-2xl font-bold tracking-wide"
+            id="project-booklet-title"
+          >
+            Livret de l'association
           </h2>
           <ul aria-label="Compétences mobilisées">
-            <li class="badge">HTML</li>
-            <li class="badge">CSS</li>
+            <li class="badge">Mise en page</li>
+            <li class="badge">Communication visuelle</li>
           </ul>
           <p>
-            Réalisation d'un site web dans le cadre de ma formation en DEUST
-            Webmaster et Métiers de l’Internet. Ce projet m'a permis de mettre en
-            pratique mes connaissances en HTML, de créer une structure de page
-            organisée et de travailler la navigation entre différentes pages.
+            Conception d'un livret pour l'association Cœur de Ville de
+            Grand-Fort-Philippe.
           </p>
+          <figure class="project-booklet-figure">
+            <img
+              class="project-booklet-image"
+              src="Images/Projets/LivretAssociation/Livret.webp"
+              alt="Couverture du livret de l'association Cœur de Ville, avec son logo, un QR code Facebook et ses coordonnées."
+              width="1414"
+              height="2000"
+              loading="lazy"
+            />
+            <figcaption>Couverture du livret de l'association</figcaption>
+          </figure>
         </article>
-
-        <article class="project-section" aria-labelledby="project-graphic-title">
-          <h2 class="project-section-title" id="project-graphic-title">
-            Création graphique
-          </h2>
-          <ul aria-label="Compétences mobilisées">
-            <li class="badge">Composition</li>
-            <li class="badge">Suite Adobe</li>
-          </ul>
-          <p>
-            Réalisation de différents travaux graphiques dans le cadre de ma
-            formation. Ces projets m'ont permis de développer mes compétences en
-            composition, mise en page, création visuelle et utilisation de la
-            suite Adobe.
-          </p>
-        </article>
-
-        <article class="project-section" aria-labelledby="project-identity-title">
-          <h2 class="project-section-title" id="project-identity-title">
-            Refonte d'une identité visuelle
+        <article
+          class="project-section project-card hover:ombre-nette"
+          aria-labelledby="project-association-logos-title"
+        >
+          <h2
+            class="project-section-title text-2xl font-bold tracking-wide"
+            id="project-association-logos-title"
+          >
+            Logos de l'association
           </h2>
           <ul aria-label="Compétences mobilisées">
             <li class="badge">Identité visuelle</li>
-            <li class="badge">Logo</li>
+            <li class="badge">Création de logo</li>
           </ul>
           <p>
-            Réalisation d'un projet de refonte de l'identité visuelle d'une
-            association. Le travail comprenait la modernisation du logo, la
-            création de logos pour différents secteurs ainsi que la réalisation
-            d'une charte graphique.
+            Modernisation de l'identité visuelle de l'association Cœur de Ville
+            et création d'un nouveau logo.
           </p>
-        </article>
+          <ul class="project-visuals-grid project-association-logos">
+            <li>
+              <figure class="project-visual">
+                <img
+                  src="Images/Projets/LogoAssociation/AncienLogoAssociation.webp"
+                  alt="Ancien logo de l'association"
+                  width="400"
+                  height="450"
+                  loading="lazy"
+                />
+                <figcaption>Ancien logo de l'association</figcaption>
+              </figure>
+            </li>
 
-        <article class="project-section" aria-labelledby="project-digital-title">
-          <h2 class="project-section-title" id="project-digital-title">
-            Communication digitale
+            <li>
+              <figure class="project-visual">
+                <img
+                  src="Images/Projets/LogoAssociation/NouveauLogoAssociation.webp"
+                  alt="Nouveau logo de l'association"
+                  width="527"
+                  height="540"
+                  loading="lazy"
+                />
+                <figcaption>Nouveau logo de l'association</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </article>
+        <article
+          class="project-section project-sector-logos-card project-card hover:ombre-nette"
+          aria-labelledby="project-sector-logos-title"
+        >
+          <h2
+            class="project-section-title text-2xl font-bold tracking-wide"
+            id="project-sector-logos-title"
+          >
+            Logos des secteurs de l'association
           </h2>
           <ul aria-label="Compétences mobilisées">
-            <li class="badge">Communication digitale</li>
-            <li class="badge">Création de contenus</li>
+            <li class="badge">Déclinaison de logo</li>
+            <li class="badge">Communication visuelle</li>
           </ul>
           <p>
-            Création de contenus numériques dans le but de développer mes
-            compétences en communication digitale. Ce projet m'a permis de
-            travailler la présentation d'informations et la création de
-            supports adaptés à différents usages numériques.
+            Création de logos adaptés aux différents secteurs de l'association
+            Cœur de Ville, en cohérence avec sa nouvelle identité visuelle.
           </p>
+          <ul class="project-visuals-grid project-sector-logos">
+            <li>
+              <figure>
+                <a
+                  class="sector-logo-link sector-logo-board"
+                  href="Images/Projets/LogosAssociationSecteurs/AnciensLogosSecteursAssociation.webp"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Ouvrir la planche des anciens logos des secteurs de l'association"
+                >
+                  <img
+                    src="Images/Projets/LogosAssociationSecteurs/AnciensLogosSecteursAssociation.webp"
+                    alt="Planche des anciens logos des secteurs de l'association"
+                    width="1685"
+                    height="1191"
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>
+                  Anciens logos des secteurs de l'association
+                </figcaption>
+              </figure>
+            </li>
+
+            <li>
+              <figure>
+                <a
+                  class="sector-logo-link sector-logo-board"
+                  href="Images/Projets/LogosAssociationSecteurs/NouveauxLogosSecteursAssociation.webp"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Ouvrir la planche des nouveaux logos des secteurs de l'association"
+                >
+                  <img
+                    src="Images/Projets/LogosAssociationSecteurs/NouveauxLogosSecteursAssociation.webp"
+                    alt="Planche des nouveaux logos des secteurs de l'association"
+                    width="1685"
+                    height="1191"
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>
+                  Nouveaux logos des secteurs de l'association
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
         </article>
-      </section>
-
-      <section class="project-gallery" aria-labelledby="project-gallery-title">
-        <h2 class="project-section-title" id="project-gallery-title">
-          Aperçus de l'identité visuelle
-        </h2>
-        <ul class="project-visuals-grid">
-          <li>
-            <figure class="project-visual project-visual--ancien">
-              <figcaption>Ancien logo de l'association</figcaption>
-            </figure>
-          </li>
-
-          <li>
-            <figure class="project-visual project-visual--nouveau">
-              <figcaption>Nouveau logo de l'association</figcaption>
-            </figure>
-          </li>
-
-          <li>
-            <figure class="sector-logo-figure">
-              <a
-                class="sector-logo-link sector-logo-board sector-logo-board--ancien"
-                href="Images/Projets/LogosAssociationSecteurs/AnciensLogosSecteursAssociation.webp"
-                target="_blank"
-                rel="noopener"
-                aria-label="Ouvrir la planche des anciens logos des secteurs de l'association"
-              >
-              </a>
-              <figcaption>
-                Anciens logos des secteurs de l'association
-              </figcaption>
-            </figure>
-          </li>
-
-          <li>
-            <figure class="sector-logo-figure">
-              <a
-                class="sector-logo-link sector-logo-board sector-logo-board--nouveau"
-                href="Images/Projets/LogosAssociationSecteurs/NouveauxLogosSecteursAssociation.webp"
-                target="_blank"
-                rel="noopener"
-                aria-label="Ouvrir la planche des nouveaux logos des secteurs de l'association"
-              >
-              </a>
-              <figcaption>
-                Nouveaux logos des secteurs de l'association
-              </figcaption>
-            </figure>
-          </li>
-        </ul>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer
+      class="site-footer flex flex-col items-center gap-2 p-4 text-center text-white md:flex-row md:justify-between md:gap-x-8 md:gap-y-4 md:px-6 md:text-left"
+    >
       <p><small>&copy; 2026 Erine Dumez. Tous droits réservés.</small></p>
       <p><a href="#haut">Haut de page</a></p>
     </footer>

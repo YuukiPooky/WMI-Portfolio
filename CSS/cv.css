@@ -1,3 +1,4 @@
+/* En-tête du CV */
 .cv-banner {
   display: flex;
   flex-direction: row;
@@ -17,42 +18,18 @@
   transform: none;
 }
 
-.cv-banner figure {
-  margin: 0;
-}
-
 .photo-profil {
   width: clamp(4rem, 18vw, 14rem);
   flex: 0 0 clamp(4rem, 18vw, 14rem);
   aspect-ratio: 1;
-  background-image: url("../Images/CV/ErineDumez-384.webp");
-  background-position: center;
-  background-size: cover;
   border-radius: 50%;
+  object-fit: cover;
 }
 
-@media (max-width: 19.5rem) {
-  .cv-banner {
-    gap: 0.5rem;
-    padding-inline: 0.5rem;
-  }
-
-  .cv-banner h1 {
-    font-size: 1.25rem;
-  }
-
-  .photo-profil {
-    width: 3.5rem;
-    flex-basis: 3.5rem;
-  }
-}
-
+/* Contenu du CV */
 .cv-section {
   width: calc(100% - 2rem);
   max-width: 38rem;
-}
-
-.cv-section {
   margin: 3.5rem auto;
   overflow: hidden;
   border-radius: 0.5rem;
@@ -65,12 +42,13 @@
 }
 
 .cv-section > .cv-section-title {
+  margin: -1rem -1rem 0;
   border-bottom: 1px solid var(--couleur-bordure);
   border-radius: 0;
 }
 
 .cv-section > :not(.cv-section-title) {
-  margin-inline: 2.25rem;
+  margin-inline: 1.25rem;
 }
 
 .cv-section > h3 {
@@ -104,5 +82,32 @@
 }
 
 .cv-section > :last-child {
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive du CV */
+@media (max-width: 47.999rem) {
+  .cv-banner {
+    flex-direction: column;
+  }
+
+  .cv-banner h1 {
+    text-align: center;
+  }
+}
+
+@media (max-width: 19.5rem) {
+  .cv-banner {
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .cv-banner h1 {
+    font-size: 1.25rem;
+  }
+
+  .photo-profil {
+    width: 3.5rem;
+    flex-basis: 3.5rem;
+  }
 }
